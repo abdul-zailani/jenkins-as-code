@@ -1,0 +1,58 @@
+jenkins:
+  systemMessage: "Jenkins (dev) — Managed by Configuration as Code"
+  numExecutors: 2
+  mode: NORMAL
+  quietPeriod: 5
+
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: ${JENKINS_ADMIN_PASSWORD}
+
+  authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+          - name: admin
+            permissions:
+              - "Overall/Administer"
+            assignments:
+              - admin
+          - name: readonly
+            permissions:
+              - "Overall/Read"
+              - "Job/Read"
+            assignments:
+              - authenticated
+
+  crumbIssuer:
+    standard:
+      excludeClientIPFromCrumb: true
+
+  remotingSecurity:
+    enabled: true
+
+security:
+  scriptApproval:
+    approvedSignatures: []
+  globalJobDslSecurityConfiguration:
+    useScriptSecurity: true
+
+unclassified:
+  location:
+    url: "http://localhost:8080/"
+  prometheusConfiguration:
+    collectDiskUsage: true
+    defaultNamespace: "jenkins"
+    path: "prometheus"
+  gitSCM:
+    globalConfigEmail: "jenkins@localhost"
+    globalConfigName: "Jenkins CI"
+
+tool:
+  git:
+    installations:
+      - name: Default
+        home: git

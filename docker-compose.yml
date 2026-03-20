@@ -1,0 +1,28 @@
+services:
+  jenkins:
+    build:
+      context: ./docker
+    container_name: jenkins
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - ./casc/${JENKINS_ENV:-dev}:/var/jenkins_home/casc:ro
+      - ./pipelines:/var/jenkins_home/pipelines:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - JENKINS_ENV=${JENKINS_ENV:-dev}
+      - CASC_JENKINS_CONFIG=/var/jenkins_home/casc
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD:-changeme}
+      - GITHUB_TOKEN=${GITHUB_TOKEN:-}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  jenkins_home:

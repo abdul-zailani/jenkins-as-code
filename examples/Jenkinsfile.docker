@@ -1,0 +1,9 @@
+// Example: Docker-only build & push pipeline
+
+@Library('jenkins-shared-library') _
+
+dockerPipeline(
+    appName: 'my-app',
+    registry: '123456789.dkr.ecr.ap-southeast-1.amazonaws.com',
+    dockerfile: 'Dockerfile'
+)
