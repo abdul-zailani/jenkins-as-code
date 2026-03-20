@@ -1,6 +1,6 @@
 jenkins:
   systemMessage: "Jenkins (prod) — Managed by Configuration as Code"
-  numExecutors: 0  # No builds on controller
+  numExecutors: 0
   mode: EXCLUSIVE
   quietPeriod: 5
 
@@ -18,16 +18,16 @@ jenkins:
           - name: admin
             permissions:
               - "Overall/Administer"
-            assignments:
-              - admin
+            entries:
+              - user: admin
           - name: developer
             permissions:
               - "Overall/Read"
               - "Job/Read"
               - "Job/Build"
               - "Job/Cancel"
-            assignments:
-              - authenticated
+            entries:
+              - group: authenticated
 
   crumbIssuer:
     standard:
@@ -46,7 +46,7 @@ unclassified:
   location:
     url: "https://jenkins.example.com/"
   prometheusConfiguration:
-    collectDiskUsage: true
+    collectDiskUsage: false
     defaultNamespace: "jenkins"
     path: "prometheus"
   gitSCM:

@@ -18,14 +18,14 @@ jenkins:
           - name: admin
             permissions:
               - "Overall/Administer"
-            assignments:
-              - admin
+            entries:
+              - user: admin
           - name: readonly
             permissions:
               - "Overall/Read"
               - "Job/Read"
-            assignments:
-              - authenticated
+            entries:
+              - group: authenticated
 
   crumbIssuer:
     standard:
@@ -44,7 +44,7 @@ unclassified:
   location:
     url: "http://localhost:8080/"
   prometheusConfiguration:
-    collectDiskUsage: true
+    collectDiskUsage: false
     defaultNamespace: "jenkins"
     path: "prometheus"
   gitSCM:

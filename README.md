@@ -2,7 +2,7 @@
 
 Production-grade Jenkins setup managed entirely through code. No manual configuration — everything is version-controlled, reproducible, and environment-aware.
 
-![Jenkins](https://img.shields.io/badge/Jenkins-2.462.3_LTS-D24939?style=flat&logo=jenkins&logoColor=white)
+![Jenkins](https://img.shields.io/badge/Jenkins-2.492.1_LTS-D24939?style=flat&logo=jenkins&logoColor=white)
 ![JCasC](https://img.shields.io/badge/Config-as--Code-326CE5?style=flat)
 ![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat&logo=docker&logoColor=white)
 ![License](https://img.shields.io/github/license/abdul-zailani/jenkins-as-code)
@@ -64,8 +64,7 @@ jenkins-as-code/
 │       ├── jenkins.yaml        # Prod: 0 executors on controller
 │       └── credentials.yaml    # + Vault/Secrets Manager ready
 ├── docker/
-│   ├── Dockerfile              # Jenkins LTS + JDK17 + plugins
-│   └── plugins.txt             # Pinned plugin versions
+│   └── Dockerfile              # Jenkins LTS + JDK17 + plugins
 ├── pipelines/
 │   └── vars/
 │       ├── goPipeline.groovy   # Go: lint → test → build → docker → deploy
@@ -173,7 +172,7 @@ make validate        # Validate CasC YAML syntax
 
 **Add credentials:** Add to `casc/{env}/credentials.yaml` using `${ENV_VAR}` interpolation.
 
-**Add plugins:** Append to `docker/plugins.txt` with pinned version, rebuild with `make clean && make up`.
+**Add plugins:** Add to the `RUN jenkins-plugin-cli --plugins` list in `docker/Dockerfile`, rebuild with `make clean && make up`.
 
 ## License
 
